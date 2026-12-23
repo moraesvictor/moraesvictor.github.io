@@ -23,11 +23,11 @@ export const otherProjects = [
 export const about = {
   title: "Hi, I'm Victor.",
   description:
-    "Victor Moraes is a software engineer at RD Station. He starts from the problem and the person who has it, then writes the code.",
+    "Victor Moraes is a software engineer at RD Station. Where he has worked, how he works and what he does away from the computer.",
   intro: [
-    "I have loved motorcycles since I was a kid. But every time I think about buying one, the same question comes up: what if it gets stolen?",
-    "The answer was in public data, buried in huge spreadsheets. So I built the map I wished I had found.",
-    "That is how I like to work: start from a real problem, understand the person who has it, and only then write the code.",
+    "I'm a front end engineer based in São Paulo, Brazil. I got into tech in 2020, through a coding course, freelance work and many late nights of study.",
+    "Since then I have built software for legal teams, students, warehouses and, today, other developers. What I like most is the same in all of them: understanding what makes someone's day harder and building something that helps.",
+    "Before tech, I played football in the USA, and I still play today, as a goalkeeper. I also play bass, draw and practise taekwondo and karate.",
   ],
   career: [
     {
@@ -40,7 +40,7 @@ export const about = {
     },
     {
       title: "Earlier: a bit of everything",
-      text: "Since 2020 I have also worked on education platforms and client projects, from the first conversation to front end, back end and deployment.",
+      text: "I also worked on legal software, education platforms and client projects, from the first conversation to front end, back end and deployment.",
     },
   ],
   howIWork: [
@@ -50,10 +50,7 @@ export const about = {
   ],
   facts: [
     { title: "Languages", text: "Portuguese, Italian and English." },
-    {
-      title: "Education and abroad",
-      text: "Postgraduate degree in Front End Engineering, FIAP. One year of engineering studies in the USA. Three months living in Italy.",
-    },
-    { title: "Outside work", text: "Goalkeeper, bass, taekwondo and karate, drawing." },
+    { title: "Education", text: "Postgraduate degree in Front End Engineering, FIAP." },
+    { title: "Time abroad", text: "One year studying engineering in the USA and three months living in Italy." },
   ],
 };
