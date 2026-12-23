@@ -58,3 +58,12 @@ test("the sharing image exists", async ({ page, request }) => {
   const address = await page.locator("meta[property='og:image']").getAttribute("content");
   expect((await request.get(new URL(address!).pathname)).status()).toBe(200);
 });
+
+test("search engines can find every page", async ({ request }) => {
+  const robots = await (await request.get("/robots.txt")).text();
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  expect(robots).toContain("/sitemap.xml");
+  for (const { path } of pages.filter(({ path }) => path !== "/404.html")) {
+    expect(sitemap).toContain(`${path}</loc>`);
+  }
+});
