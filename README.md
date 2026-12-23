@@ -1,5 +1,7 @@
 # Portfolio
 
+**[moraesvictor.github.io](https://moraesvictor.github.io)**
+
 The personal site of Victor Moraes: a home page, three case studies and an about page, in English.
 
 ## Technical decisions
@@ -8,7 +10,7 @@ The personal site of Victor Moraes: a home page, three case studies and an about
 - **Design tokens in one file.** Colours, type sizes, spacing and widths are in `src/styles/tokens.css`. Changing the look of the site starts there.
 - **Text apart from layout.** The words are in `src/data/site.ts` and `src/data/projects.ts`, checked by TypeScript.
 - **Accessibility checked on every page.** Playwright runs axe at desktop size and at 320 px, and also checks links, keyboard use and sideways scrolling. The site is only published if this passes.
-- **Self-hosted font and strict headers.** Pages load nothing from other domains, and the Content Security Policy blocks scripts.
+- **Self-hosted font and a strict content policy.** Pages load nothing from other domains, and the policy blocks scripts.
 
 A local Lighthouse mobile test of the home page and one case study, in December 2026, scored 100 in performance, accessibility, best practices and SEO.
 
@@ -32,7 +34,9 @@ The tests use the built site, so run `pnpm build` first.
 
 ## Publish
 
-GitHub Actions publishes `main` on Cloudflare Workers when the repository has the secrets `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`. The public address is set in `astro.config.mjs`.
+GitHub Actions publishes `main` on GitHub Pages after the tests pass. The public address is set in `astro.config.mjs`.
+
+The site first lived on Cloudflare Workers. `redirect/` keeps that address working by sending visitors here.
 
 ## Licence
 
