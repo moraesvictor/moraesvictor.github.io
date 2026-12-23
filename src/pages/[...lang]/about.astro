@@ -14,7 +14,7 @@ const { language } = Astro.props;
 const { about, ui } = language.copy;
 ---
 
-<Page {language} title={ui.about} description={about.description} section="about">
+<Page {language} title={ui.about} description={about.description} section="about" footer={false}>
   <section class="section">
     <div class="wrap">
       <h1>{about.title}</h1>

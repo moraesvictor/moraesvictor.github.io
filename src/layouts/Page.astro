@@ -9,9 +9,10 @@ interface Props {
   title?: string;
   description?: string;
   section?: "work" | "about";
+  footer?: boolean;
 }
 
-const { language = languages[0], title, section } = Astro.props;
+const { language = languages[0], title, section, footer = true } = Astro.props;
 const { ui, headline, jobTitle } = language.copy;
 const { description = language.copy.description } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${jobTitle}`;
@@ -81,13 +82,17 @@ const links = [
     <main id="content" tabindex="-1">
       <slot />
     </main>
-    <footer>
-      <ul class="wrap">
-        <li><a class="tap" href={`mailto:${site.email}`}>{ui.email}</a></li>
-        <li><a class="tap" href={site.linkedin}>LinkedIn</a></li>
-        <li><a class="tap" href={site.github}>GitHub</a></li>
-      </ul>
-    </footer>
+    {
+      footer && (
+        <footer>
+          <ul class="wrap">
+            <li><a class="tap" href={`mailto:${site.email}`}>{ui.email}</a></li>
+            <li><a class="tap" href={site.linkedin}>LinkedIn</a></li>
+            <li><a class="tap" href={site.github}>GitHub</a></li>
+          </ul>
+        </footer>
+      )
+    }
   </body>
 </html>
 

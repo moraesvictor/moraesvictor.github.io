@@ -89,6 +89,9 @@ test("leads from the home page through every project", async ({ page }) => {
   await expect(page).toHaveURL("/work/seniorease/");
   await page.getByRole("link", { name: "Contact" }).click();
   await expect(page.getByRole("link", { name: "Send me an email" })).toBeInViewport();
+  await expect(page.getByRole("link", { name: "Send me an email" })).toHaveAttribute("href", /^mailto:/);
+  await expect(page.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", /linkedin\.com\/in\/moraesvictor/);
+  await expect(page.getByRole("link", { name: "GitHub", exact: true })).toHaveAttribute("href", "https://github.com/moraesvictor");
 });
 
 test("the keyboard can skip the menu", async ({ page }) => {
