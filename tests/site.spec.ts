@@ -127,6 +127,17 @@ test("every language has its own sharing image", async ({ page, request }) => {
   for (const image of images) expect((await request.get(image)).status(), image).toBe(200);
 });
 
+test("every project has its own sharing image", async ({ page, request }) => {
+  const images = new Set<string>();
+  for (const slug of ["waar-is-mijn-fiets", "vehicle-theft-sao-paulo", "seniorease"]) {
+    await page.goto(`/work/${slug}/`);
+    const address = await page.locator("meta[property='og:image']").getAttribute("content");
+    images.add(new URL(address!).pathname);
+  }
+  expect(images.size).toBe(3);
+  for (const image of images) expect((await request.get(image)).status(), image).toBe(200);
+});
+
 test("changing the language keeps the same page", async ({ page }) => {
   await page.goto("/work/seniorease/");
   await page.getByRole("button", { name: "Language: English" }).click();
