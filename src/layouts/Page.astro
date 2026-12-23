@@ -11,14 +11,15 @@ interface Props {
   description?: string;
   section?: "work" | "about";
   footer?: boolean;
+  share?: { src: string; alt: string };
 }
 
-const { language = languages[0], title, section, footer = true } = Astro.props;
+const { language = languages[0], title, section, footer = true, share } = Astro.props;
 const { ui, headline, jobTitle } = language.copy;
 const { description = language.copy.description } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${jobTitle}`;
 const url = new URL(Astro.url.pathname, Astro.site);
-const shareImage = new URL(`/share-${language.code}.png`, Astro.site);
+const shareImage = new URL(share?.src ?? `/share-${language.code}.png`, Astro.site);
 const missing = !Astro.props.language;
 const page = missing ? "/" : Astro.url.pathname.slice(language.prefix.length);
 const translations = languages.map(({ prefix, ...rest }) => ({ ...rest, href: `${prefix}${page}` }));
@@ -56,7 +57,7 @@ const links = [
     <meta property="og:locale" content={language.locale} />
     <meta property="og:url" content={url} />
     <meta property="og:image" content={shareImage} />
-    <meta property="og:image:alt" content={headline} />
+    <meta property="og:image:alt" content={share?.alt ?? headline} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
