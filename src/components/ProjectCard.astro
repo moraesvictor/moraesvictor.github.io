@@ -1,27 +1,31 @@
 ---
 import { Image } from "astro:assets";
-import type { Project } from "../data/projects";
+import type { Language } from "../copy";
+import type { projects } from "../data/projects";
 
 interface Props {
-  project: Project;
+  language: Language;
+  project: (typeof projects)[number];
   featured?: boolean;
 }
 
-const { project, featured = false } = Astro.props;
+const { language, project, featured = false } = Astro.props;
+const { ui, projects: texts } = language.copy;
+const text = texts[project.slug];
 ---
 
 <article class:list={["card", { featured }]}>
   <Image
     src={project.image}
-    alt={project.imageAlt}
+    alt={text.imageAlt}
     widths={[400, 720, 1080, 1440]}
     sizes={featured ? "(min-width: 60rem) 700px, 92vw" : "(min-width: 60rem) 556px, 92vw"}
     loading={featured ? "eager" : "lazy"}
   />
   <div class="stack">
-    <h3>{project.name}</h3>
-    <p>{project.summary}</p>
-    <a class="story tap" href={`/work/${project.slug}/`} aria-label={`Read the story of ${project.name}`}>Read the story</a>
+    <h3>{text.name}</h3>
+    <p>{text.summary}</p>
+    <a class="story tap" href={`${language.prefix}/work/${project.slug}/`} aria-label={`${ui.readStoryOf} ${text.name}`}>{ui.readStory}</a>
   </div>
 </article>
 

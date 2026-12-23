@@ -1,0 +1,133 @@
+---
+import { Image } from "astro:assets";
+import Points from "../../../components/Points.astro";
+import { languagePaths, type Language } from "../../../copy";
+import { projects } from "../../../data/projects";
+import Page from "../../../layouts/Page.astro";
+
+export const getStaticPaths = () =>
+  languagePaths().flatMap(({ params, props }) =>
+    projects.map(({ slug }) => ({ params: { ...params, slug }, props })),
+  );
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const { ui, projects: texts } = language.copy;
+const index = projects.findIndex(({ slug }) => slug === Astro.params.slug);
+const project = projects[index];
+const next = projects[(index + 1) % projects.length];
+const text = texts[project.slug];
+const builtWith = new Intl.ListFormat(language.tag).format(project.builtWith);
+---
+
+<Page {language} title={text.name} description={text.summary} section="work">
+  <section class="section">
+    <div class="wrap">
+      <nav aria-label={ui.breadcrumb} class="muted">
+        <ol>
+          <li><a class="tap" href={`${language.prefix}/#work`}>{ui.work}</a></li>
+          <li aria-current="page">{text.name}</li>
+        </ol>
+      </nav>
+      <h1>{text.question}</h1>
+      <p class="lead">{text.intro}</p>
+      <p><strong>{ui.builtWith}</strong> {builtWith}</p>
+      <div class="actions">
+        <a class="button" href={project.site}>{ui.openSite}</a>
+        <a class="button outline" href={project.code}>{ui.seeCode}</a>
+      </div>
+      {text.siteNote && <p class="muted note">{text.siteNote}</p>}
+    </div>
+  </section>
+
+  <Image
+    class="cover"
+    src={project.image}
+    alt={text.imageAlt}
+    widths={[480, 800, 1200, 1440, 1920]}
+    sizes="(min-width: 80rem) 80rem, 100vw"
+    loading="eager"
+    fetchpriority="high"
+  />
+
+  <section class="section" aria-labelledby="problem">
+    <div class="wrap">
+      <h2 id="problem">{ui.problem}</h2>
+      {text.problem.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
+
+  <section class="section soft" aria-labelledby="decisions">
+    <div class="wrap">
+      <h2 id="decisions">{ui.decisions}</h2>
+      <Points items={text.decisions} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="results">
+    <div class="wrap">
+      <h2 id="results">{ui.results}</h2>
+      <div class="columns">
+        {
+          text.results.map(({ figure, text }) => (
+            <p>
+              <strong class="figure">{figure}</strong> {text}
+            </p>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section soft" aria-labelledby="limits">
+    <div class="wrap">
+      <h2 id="limits">{ui.missing}</h2>
+      {text.limits.map((paragraph) => <p>{paragraph}</p>)}
+      <p><strong>{ui.next}</strong> <a class="tap" href={`${language.prefix}/work/${next.slug}/`}>{texts[next.slug].name}</a></p>
+    </div>
+  </section>
+</Page>
+
+<style>
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0;
+    list-style: none;
+  }
+
+  li + li::before {
+    content: "/";
+    padding-inline: 0.5rem;
+  }
+
+  .note {
+    font-size: var(--text-small);
+  }
+
+  .cover {
+    width: min(100%, 80rem);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-inline: auto;
+    object-fit: cover;
+    object-position: left top;
+  }
+
+  .figure {
+    display: block;
+    color: var(--color-brand);
+    font-size: var(--text-figure);
+    line-height: 1.2;
+  }
+
+  @media (min-width: 60rem) {
+    .cover {
+      aspect-ratio: 2 / 1;
+    }
+  }
+</style>

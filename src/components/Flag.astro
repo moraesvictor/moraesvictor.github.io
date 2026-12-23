@@ -1,0 +1,57 @@
+---
+interface Props {
+  country: "gb" | "br" | "it" | "nl";
+}
+
+const { country } = Astro.props;
+---
+
+<svg viewBox="0 0 60 40" width="24" height="16" aria-hidden="true">
+  {
+    country === "gb" && (
+      <>
+        <path fill="#012169" d="M0 0h60v40H0z" />
+        <path stroke="#fff" stroke-width="8" d="m0 0 60 40M60 0 0 40" />
+        <path stroke="#c8102e" stroke-width="3" d="m0 0 60 40M60 0 0 40" />
+        <path stroke="#fff" stroke-width="13" d="M30 0v40M0 20h60" />
+        <path stroke="#c8102e" stroke-width="8" d="M30 0v40M0 20h60" />
+      </>
+    )
+  }
+  {
+    country === "br" && (
+      <>
+        <path fill="#009739" d="M0 0h60v40H0z" />
+        <path fill="#fedd00" d="m30 4 25 16-25 16L5 20z" />
+        <circle fill="#012169" cx="30" cy="20" r="9" />
+        <path stroke="#fff" stroke-width="2" fill="none" d="M21.5 18q9-2 17 5" />
+      </>
+    )
+  }
+  {
+    country === "it" && (
+      <>
+        <path fill="#fff" d="M0 0h60v40H0z" />
+        <path fill="#008c45" d="M0 0h20v40H0z" />
+        <path fill="#cd212a" d="M40 0h20v40H40z" />
+      </>
+    )
+  }
+  {
+    country === "nl" && (
+      <>
+        <path fill="#fff" d="M0 0h60v40H0z" />
+        <path fill="#ae1c28" d="M0 0h60v13.3H0z" />
+        <path fill="#21468b" d="M0 26.7h60V40H0z" />
+      </>
+    )
+  }
+</svg>
+
+<style>
+  svg {
+    flex: none;
+    border: 1px solid var(--color-line);
+    border-radius: 2px;
+  }
+</style>

@@ -1,26 +1,36 @@
 ---
-import Contact from "../components/Contact.astro";
-import Points from "../components/Points.astro";
-import ProjectCard from "../components/ProjectCard.astro";
-import { projects } from "../data/projects";
-import { otherProjects, site, values } from "../data/site";
-import Page from "../layouts/Page.astro";
+import { languagePaths, type Language } from "../../copy";
+import Contact from "../../components/Contact.astro";
+import Points from "../../components/Points.astro";
+import ProjectCard from "../../components/ProjectCard.astro";
+import { projects } from "../../data/projects";
+import { otherProjects } from "../../data/site";
+import Page from "../../layouts/Page.astro";
+
+export const getStaticPaths = languagePaths;
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const { headline, role, ui, values } = language.copy;
 ---
 
-<Page>
+<Page {language}>
   <section class="hero">
     <div class="wrap">
-      <h1>{site.headline}</h1>
-      <p class="lead">{site.role}</p>
-      <a class="button accent" href="#work">See my work</a>
+      <h1>{headline}</h1>
+      <p class="lead">{role}</p>
+      <a class="button accent" href="#work">{ui.seeWork}</a>
     </div>
   </section>
 
   <section class="section soft" id="work" aria-labelledby="work-title">
     <div class="wrap">
-      <h2 id="work-title">Work</h2>
+      <h2 id="work-title">{ui.work}</h2>
       <div class="projects">
-        {projects.map((project, index) => <ProjectCard project={project} featured={index === 0} />)}
+        {projects.map((project, index) => <ProjectCard {language} project={project} featured={index === 0} />)}
       </div>
     </div>
   </section>
@@ -28,7 +38,7 @@ import Page from "../layouts/Page.astro";
   <section class="section" aria-labelledby="care-title">
     <div class="wrap">
       <div class="others">
-        <strong>Other projects:</strong>
+        <strong>{ui.otherProjects}</strong>
         <ul>
           {
             otherProjects.map(({ name, url }) => (
@@ -41,12 +51,12 @@ import Page from "../layouts/Page.astro";
           }
         </ul>
       </div>
-      <h2 id="care-title">What I care about</h2>
+      <h2 id="care-title">{ui.care}</h2>
       <Points items={values} />
     </div>
   </section>
 
-  <Contact />
+  <Contact {ui} />
 </Page>
 
 <style>

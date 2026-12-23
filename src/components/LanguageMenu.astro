@@ -1,0 +1,97 @@
+---
+import type { Language } from "../copy";
+import Flag from "./Flag.astro";
+
+interface Props {
+  language: Language;
+  translations: (Pick<Language, "code" | "tag" | "label" | "country"> & { href: string })[];
+}
+
+const { language, translations } = Astro.props;
+---
+
+<nav aria-label={language.copy.ui.language}>
+  <button type="button" popovertarget="languages" aria-label={`${language.copy.ui.language}: ${language.label}`}>
+    <Flag country={language.country} />
+    <span>{language.label}</span>
+    <svg class="arrow" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true">
+      <path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+    </svg>
+  </button>
+  <ul id="languages" popover>
+    {
+      translations.map(({ code, tag, label, country, href }) => (
+        <li>
+          <a href={href} lang={tag} hreflang={tag} aria-current={code === language.code ? "true" : undefined}>
+            <Flag country={country} />
+            {label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  button,
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: var(--tap-target);
+    padding-inline: 0.75rem;
+    border-radius: var(--radius);
+    color: var(--color-text);
+    font: inherit;
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  button {
+    border: 1px solid var(--color-muted);
+    background: var(--color-page);
+    cursor: pointer;
+    anchor-name: --language-button;
+  }
+
+  button:hover,
+  a:hover {
+    background: var(--color-soft);
+  }
+
+  ul {
+    position: fixed;
+    inset: 4rem var(--page-margin) auto auto;
+    min-width: 12rem;
+    margin: 0;
+    padding: 0.375rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-page);
+    box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 0.16);
+  }
+
+  @supports (anchor-name: --a) {
+    ul {
+      position: absolute;
+      position-anchor: --language-button;
+      inset: calc(anchor(bottom) + 0.375rem) anchor(right) auto auto;
+    }
+  }
+
+  @media (max-width: 23.4rem) {
+    span {
+      display: none;
+    }
+  }
+
+  a[aria-current] {
+    color: var(--color-brand);
+    font-weight: 700;
+  }
+
+  a[aria-current]::after {
+    content: "✓" / "";
+    margin-left: auto;
+  }
+</style>
