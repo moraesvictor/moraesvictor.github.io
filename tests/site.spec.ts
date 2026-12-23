@@ -2,7 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const pages = [
-  { path: "/", heading: "I build accessible interfaces and tools that help developers." },
+  { path: "/", heading: "I build software around the people who use it." },
   { path: "/about/", heading: "Hi, I'm Victor." },
   { path: "/work/waar-is-mijn-fiets/", heading: "How many bikes are stolen in my neighbourhood?" },
   { path: "/work/vehicle-theft-sao-paulo/", heading: "Where and when are vehicles stolen in São Paulo?" },

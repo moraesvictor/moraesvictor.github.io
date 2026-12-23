@@ -30,6 +30,7 @@ const { project, next } = Astro.props;
       </nav>
       <h1>{project.question}</h1>
       <p class="lead">{project.intro}</p>
+      <p><strong>Built with:</strong> {project.builtWith}</p>
       <div class="actions">
         <a class="button" href={project.site}>Open the site</a>
         <a class="button outline" href={project.code}>See the code</a>

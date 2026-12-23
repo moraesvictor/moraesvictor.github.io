@@ -14,6 +14,7 @@ export interface Project {
   site: string;
   siteNote?: string;
   code: string;
+  builtWith: string;
   problem: string[];
   decisions: { title: string; text: string }[];
   results: { figure: string; text: string }[];
@@ -32,6 +33,7 @@ export const projects: Project[] = [
     intro: "A map of registered bike and moped thefts in Amsterdam, in English and Dutch.",
     site: "https://waar-is-mijn-fiets.moraesvictorgk.workers.dev",
     code: "https://github.com/moraesvictor/waar-is-mijn-fiets",
+    builtWith: "React, TypeScript, Vite and MapLibre GL",
     problem: [
       "The police publish theft figures for every neighbourhood, but in a large table with codes instead of places. It does not answer a simple question: what about where I live?",
     ],
@@ -70,8 +72,10 @@ export const projects: Project[] = [
     site: "https://mapa-roubo-veiculos-sp.moraesvictorgk.workers.dev",
     siteNote: "The data server sleeps when nobody visits. The first visit shows a saved copy of the map for about a minute.",
     code: "https://github.com/moraesvictor/mapa-roubo-veiculos-sp",
+    builtWith: "React, TypeScript, Vite, MapLibre GL and DuckDB",
     problem: [
-      "The state publishes every reported case in very large spreadsheets. There is no map, the same case can appear more than once, and the files carry details such as plates and street numbers.",
+      "I have loved motorcycles since I was a kid, and the fear of theft always stops me from buying one. I went looking for the numbers and made the map I wished I had found.",
+      "The state publishes every reported case in very large spreadsheets. The same case can appear more than once, and the files carry details such as plates and street numbers.",
     ],
     decisions: [
       {
@@ -108,6 +112,7 @@ export const projects: Project[] = [
     site: "https://seniorease-web.onrender.com",
     siteNote: "It runs on free hosting, so the first visit can take about a minute.",
     code: "https://github.com/moraesvictor/seniorease",
+    builtWith: "Next.js, React Native, NestJS, TypeScript and PostgreSQL",
     problem: [
       "Reminder apps often expect the older person to create an account and set everything up. In many families, somebody else already organises the medication, and that person has no way to know whether a dose was taken.",
     ],
