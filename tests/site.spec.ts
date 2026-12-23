@@ -25,6 +25,17 @@ const translated = [
     ],
   },
   {
+    prefix: "/it",
+    tag: "it",
+    headings: [
+      "Creo software pensando a chi lo usa.",
+      "Ciao, sono Victor.",
+      "Quante biciclette vengono rubate nel mio quartiere?",
+      "Dove e quando vengono rubati i veicoli a San Paolo?",
+      "Ha preso la medicina oggi?",
+    ],
+  },
+  {
     prefix: "/nl",
     tag: "nl",
     headings: [
@@ -101,14 +112,38 @@ test("every language has its own sharing image", async ({ page, request }) => {
 
 test("changing the language keeps the same page", async ({ page }) => {
   await page.goto("/work/seniorease/");
-  await page.getByRole("link", { name: "PT, Português" }).click();
+  await page.getByRole("button", { name: "Language: English" }).click();
+  await page.getByRole("link", { name: "Português" }).click();
   await expect(page).toHaveURL("/pt/work/seniorease/");
   await page.getByRole("link", { name: "Sobre", exact: true }).click();
   await expect(page).toHaveURL("/pt/about/");
-  await page.getByRole("link", { name: "NL, Nederlands" }).click();
-  await expect(page).toHaveURL("/nl/about/");
-  await page.getByRole("link", { name: "EN, English" }).click();
+  await page.getByRole("button", { name: "Idioma: Português" }).click();
+  await page.getByRole("link", { name: "Italiano" }).click();
+  await expect(page).toHaveURL("/it/about/");
+  await page.getByRole("button", { name: "Lingua: Italiano" }).click();
+  await page.getByRole("link", { name: "English" }).click();
   await expect(page).toHaveURL("/about/");
+});
+
+test("the language menu is accessible, fits the screen and closes", async ({ page }) => {
+  await page.goto("/");
+  const button = page.getByRole("button", { name: "Language: English" });
+  const menu = page.locator("#languages");
+  await expect(menu).toBeHidden();
+  await button.focus();
+  await page.keyboard.press("Enter");
+  await expect(menu).toBeInViewport({ ratio: 1 });
+  const { violations } = await new AxeBuilder({ page }).analyze();
+  expect(violations).toEqual([]);
+  await page.keyboard.press("Tab");
+  await expect(menu.getByRole("link", { name: "English" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await expect(button).toBeFocused();
+  await button.click();
+  await expect(menu).toBeVisible();
+  await page.mouse.click(4, 450);
+  await expect(menu).toBeHidden();
 });
 
 test("search engines can find every page", async ({ request }) => {

@@ -2,13 +2,13 @@
 
 **[moraesvictor.github.io](https://moraesvictor.github.io)**
 
-The personal site of Victor Moraes: a home page, three case studies and an about page, in English, Portuguese and Dutch.
+The personal site of Victor Moraes: a home page, three case studies and an about page, in English, Portuguese, Italian and Dutch.
 
 ## Technical decisions
 
 - **Astro, with no client-side JavaScript.** Every page is plain HTML and CSS, so there is little to download and nothing to wait for.
 - **Design tokens in one file.** Colours, type sizes, spacing and widths are in `src/styles/tokens.css`. Changing the look of the site starts there.
-- **Three languages, one layout.** English is the default, with Brazilian Portuguese in `/pt/` and Dutch in `/nl/`. The words are in `src/copy`, and TypeScript fails the check if a translation is missing a text. The Dutch text has not been reviewed by a native speaker yet.
+- **Four languages, one layout.** English is the default, with Brazilian Portuguese in `/pt/`, Italian in `/it/` and Dutch in `/nl/`. The language menu uses the HTML popover, so it needs no script. The words are in `src/copy`, and TypeScript fails the check if a translation is missing a text. The Dutch text has not been reviewed by a native speaker yet.
 - **Accessibility checked on every page.** Playwright runs axe at desktop size and at 320 px, and also checks links, keyboard use and sideways scrolling. The site is only published if this passes.
 - **Self-hosted font and a strict content policy.** Pages load nothing from other domains, and the policy blocks scripts.
 

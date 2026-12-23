@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import LanguageMenu from "../components/LanguageMenu.astro";
 import { languages, type Language } from "../copy";
 import { site } from "../data/site";
 
@@ -50,7 +51,7 @@ const links = [
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:locale" content={{ en: "en_US", pt: "pt_BR", nl: "nl_NL" }[language.code]} />
+    <meta property="og:locale" content={language.locale} />
     <meta property="og:url" content={url} />
     <meta property="og:image" content={shareImage} />
     <meta property="og:image:alt" content={headline} />
@@ -74,26 +75,7 @@ const links = [
             }
           </ul>
         </nav>
-        <nav class="languages" aria-label={ui.language}>
-          <ul>
-            {
-              translations.map(({ code, tag, label, href }) => (
-                <li>
-                  <a
-                    class="tap"
-                    href={href}
-                    lang={tag}
-                    hreflang={tag}
-                    aria-label={`${code.toUpperCase()}, ${label}`}
-                    aria-current={!missing && code === language.code ? "true" : undefined}
-                  >
-                    {code.toUpperCase()}
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
-        </nav>
+        <LanguageMenu {language} {translations} />
       </div>
     </header>
     <main id="content" tabindex="-1">
@@ -136,27 +118,29 @@ const links = [
     padding-block: 0.625rem;
   }
 
-  header ul,
+  .menu ul,
   footer ul {
     display: flex;
     flex-wrap: wrap;
     gap: 0 clamp(1rem, 3vw, 1.75rem);
   }
 
-  header a {
+  .name,
+  .menu a {
     color: var(--color-text);
     font-weight: 500;
     text-decoration: none;
   }
 
-  header a:hover,
-  header a[aria-current] {
+  .name:hover,
+  .menu a:hover,
+  .menu a[aria-current] {
     color: var(--color-brand);
     text-decoration: underline;
     text-decoration-thickness: 0.125em;
   }
 
-  header .name {
+  .bar .name {
     font-size: 1.125rem;
     font-weight: 700;
   }
@@ -164,15 +148,6 @@ const links = [
   .menu {
     order: 1;
     flex-basis: 100%;
-  }
-
-  .languages ul {
-    gap: 0;
-  }
-
-  .languages a {
-    justify-content: center;
-    min-width: var(--tap-target);
   }
 
   @media (min-width: 48rem) {
