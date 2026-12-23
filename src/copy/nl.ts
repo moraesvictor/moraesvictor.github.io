@@ -34,6 +34,7 @@ export const nl: Copy = {
     contactTitle: "Neem contact op",
     contactText: "Heb je een project of een functie in gedachten? Schrijf me gerust, het liefst in het Engels.",
     contactButton: "Stuur me een e-mail",
+    newTab: "opent in een nieuw tabblad",
   },
   values: [
     { title: "Toegankelijkheid", text: "Toetsenbord, contrast en tekstgrootte horen bij de eerste versie." },

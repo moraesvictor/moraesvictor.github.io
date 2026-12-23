@@ -34,6 +34,7 @@ export const it: Copy = {
     contactTitle: "Parliamone",
     contactText: "Hai in mente un progetto o una posizione? Scrivimi.",
     contactButton: "Mandami un'email",
+    newTab: "si apre in una nuova scheda",
   },
   values: [
     { title: "Accessibilità", text: "Tastiera, contrasto e dimensione del testo fanno parte della prima versione." },

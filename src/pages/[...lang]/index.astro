@@ -1,6 +1,7 @@
 ---
 import { languagePaths, type Language } from "../../copy";
 import Contact from "../../components/Contact.astro";
+import ExternalLink from "../../components/ExternalLink.astro";
 import Points from "../../components/Points.astro";
 import ProjectCard from "../../components/ProjectCard.astro";
 import { projects } from "../../data/projects";
@@ -43,9 +44,9 @@ const { headline, role, ui, values } = language.copy;
           {
             otherProjects.map(({ name, url }) => (
               <li>
-                <a class="tap" href={url}>
+                <ExternalLink class="tap" href={url} {ui}>
                   {name}
-                </a>
+                </ExternalLink>
               </li>
             ))
           }

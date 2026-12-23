@@ -1,0 +1,27 @@
+---
+import type { Language } from "../copy";
+
+interface Props {
+  href: string;
+  class: string;
+  ui: Language["copy"]["ui"];
+}
+
+const { href, class: className, ui } = Astro.props;
+---
+
+<a class={className} href={href} target="_blank" rel="noopener">
+  <slot /><svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+    <path d="M3 1h8v8M11 1 1 11" fill="none" stroke="currentColor" stroke-width="1.75"></path>
+  </svg><span class="visually-hidden">({ui.newTab})</span>
+</a>
+
+<style>
+  a {
+    gap: 0.5rem;
+  }
+
+  svg {
+    flex: none;
+  }
+</style>

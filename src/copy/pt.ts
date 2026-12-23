@@ -34,6 +34,7 @@ export const pt: Copy = {
     contactTitle: "Vamos conversar",
     contactText: "Tem um projeto ou uma vaga em mente? Me escreva.",
     contactButton: "Enviar um e-mail",
+    newTab: "abre em outra guia",
   },
   values: [
     { title: "Acessibilidade", text: "Teclado, contraste e tamanho do texto fazem parte da primeira versão." },
