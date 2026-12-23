@@ -1,0 +1,46 @@
+---
+import { languagePaths, type Language } from "../../copy";
+import Contact from "../../components/Contact.astro";
+import Points from "../../components/Points.astro";
+import Page from "../../layouts/Page.astro";
+
+export const getStaticPaths = languagePaths;
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const { about, ui } = language.copy;
+---
+
+<Page {language} title={ui.about} description={about.description} section="about">
+  <section class="section">
+    <div class="wrap">
+      <h1>{about.title}</h1>
+      {about.intro.map((text) => <p class="lead">{text}</p>)}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="career">
+    <div class="wrap">
+      <h2 id="career">{ui.career}</h2>
+      <Points items={about.career} />
+    </div>
+  </section>
+
+  <section class="section soft" aria-labelledby="how">
+    <div class="wrap">
+      <h2 id="how">{ui.howIWork}</h2>
+      <Points items={about.howIWork} />
+    </div>
+  </section>
+
+  <section class="section" aria-label={ui.facts}>
+    <div class="wrap">
+      <Points items={about.facts} level="h2" />
+    </div>
+  </section>
+
+  <Contact {ui} />
+</Page>

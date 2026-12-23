@@ -1,26 +1,33 @@
 ---
 import "../styles/global.css";
+import { languages, type Language } from "../copy";
 import { site } from "../data/site";
 
 interface Props {
+  language?: Language;
   title?: string;
   description?: string;
   section?: "work" | "about";
 }
 
-const { title, description = site.description, section } = Astro.props;
-const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | Frontend engineer`;
+const { language = languages[0], title, section } = Astro.props;
+const { ui, headline, jobTitle } = language.copy;
+const { description = language.copy.description } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${jobTitle}`;
 const url = new URL(Astro.url.pathname, Astro.site);
-const shareImage = new URL("/share.png", Astro.site);
+const shareImage = new URL(`/share-${language.code}.png`, Astro.site);
+const missing = !Astro.props.language;
+const page = missing ? "/" : Astro.url.pathname.slice(language.prefix.length);
+const translations = languages.map(({ prefix, ...rest }) => ({ ...rest, href: `${prefix}${page}` }));
 const links = [
-  { href: "/#work", label: "Work", current: section === "work" },
-  { href: "/about/", label: "About", current: section === "about" },
-  { href: "/#contact", label: "Contact", current: false },
+  { href: `${language.prefix}/#work`, label: ui.work, current: section === "work" },
+  { href: `${language.prefix}/about/`, label: ui.about, current: section === "about" },
+  { href: `${language.prefix}/#contact`, label: ui.contact, current: false },
 ];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={language.tag}>
   <head>
     <meta charset="utf-8" />
     <meta
@@ -33,28 +40,54 @@ const links = [
     <meta name="description" content={description} />
     <meta name="theme-color" content="#1b3f94" />
     <link rel="canonical" href={url} />
+    {
+      !missing &&
+        translations.map(({ tag, href }) => <link rel="alternate" hreflang={tag} href={new URL(href, Astro.site)} />)
+    }
+    {!missing && <link rel="alternate" hreflang="x-default" href={new URL(page, Astro.site)} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
+    <meta property="og:locale" content={{ en: "en_US", pt: "pt_BR", nl: "nl_NL" }[language.code]} />
     <meta property="og:url" content={url} />
     <meta property="og:image" content={shareImage} />
-    <meta property="og:image:alt" content={site.headline} />
+    <meta property="og:image:alt" content={headline} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    <a class="skip" href="#content">Skip to content</a>
+    <a class="skip" href="#content">{ui.skip}</a>
     <header>
       <div class="wrap bar">
-        <a class="name tap" href="/">{site.name}</a>
-        <nav aria-label="Main">
+        <a class="name tap" href={`${language.prefix}/`}>{site.name}</a>
+        <nav class="menu" aria-label={ui.mainMenu}>
           <ul>
             {
               links.map(({ href, label, current }) => (
                 <li>
                   <a class="tap" href={href} aria-current={current ? "true" : undefined}>
                     {label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <nav class="languages" aria-label={ui.language}>
+          <ul>
+            {
+              translations.map(({ code, tag, label, href }) => (
+                <li>
+                  <a
+                    class="tap"
+                    href={href}
+                    lang={tag}
+                    hreflang={tag}
+                    aria-label={`${code.toUpperCase()}, ${label}`}
+                    aria-current={!missing && code === language.code ? "true" : undefined}
+                  >
+                    {code.toUpperCase()}
                   </a>
                 </li>
               ))
@@ -68,7 +101,7 @@ const links = [
     </main>
     <footer>
       <ul class="wrap">
-        <li><a class="tap" href={`mailto:${site.email}`}>Email</a></li>
+        <li><a class="tap" href={`mailto:${site.email}`}>{ui.email}</a></li>
         <li><a class="tap" href={site.linkedin}>LinkedIn</a></li>
         <li><a class="tap" href={site.github}>GitHub</a></li>
       </ul>
@@ -126,6 +159,28 @@ const links = [
   header .name {
     font-size: 1.125rem;
     font-weight: 700;
+  }
+
+  .menu {
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  .languages ul {
+    gap: 0;
+  }
+
+  .languages a {
+    justify-content: center;
+    min-width: var(--tap-target);
+  }
+
+  @media (min-width: 48rem) {
+    .menu {
+      order: 0;
+      flex-basis: auto;
+      margin-left: auto;
+    }
   }
 
   footer {

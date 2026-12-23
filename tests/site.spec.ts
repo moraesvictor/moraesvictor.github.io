@@ -1,19 +1,54 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+const translated = [
+  {
+    prefix: "",
+    tag: "en",
+    headings: [
+      "I build software around the people who use it.",
+      "Hi, I'm Victor.",
+      "How many bikes are stolen in my neighbourhood?",
+      "Where and when are vehicles stolen in São Paulo?",
+      "Did she take her medicine today?",
+    ],
+  },
+  {
+    prefix: "/pt",
+    tag: "pt-BR",
+    headings: [
+      "Eu construo software pensando em quem vai usar.",
+      "Oi, eu sou o Victor.",
+      "Quantas bicicletas são furtadas no meu bairro?",
+      "Onde e quando os veículos são levados em São Paulo?",
+      "Ela tomou o remédio hoje?",
+    ],
+  },
+  {
+    prefix: "/nl",
+    tag: "nl",
+    headings: [
+      "Ik bouw software voor de mensen die ermee werken.",
+      "Hoi, ik ben Victor.",
+      "Hoeveel fietsen worden er in mijn buurt gestolen?",
+      "Waar en wanneer worden voertuigen gestolen in São Paulo?",
+      "Heeft ze vandaag haar medicijn ingenomen?",
+    ],
+  },
+];
+const addresses = ["/", "/about/", "/work/waar-is-mijn-fiets/", "/work/vehicle-theft-sao-paulo/", "/work/seniorease/"];
 const pages = [
-  { path: "/", heading: "I build software around the people who use it." },
-  { path: "/about/", heading: "Hi, I'm Victor." },
-  { path: "/work/waar-is-mijn-fiets/", heading: "How many bikes are stolen in my neighbourhood?" },
-  { path: "/work/vehicle-theft-sao-paulo/", heading: "Where and when are vehicles stolen in São Paulo?" },
-  { path: "/work/seniorease/", heading: "Did she take her medicine today?" },
-  { path: "/404.html", heading: "This page does not exist." },
+  ...translated.flatMap(({ prefix, tag, headings }) =>
+    addresses.map((address, index) => ({ path: `${prefix}${address}`, tag, heading: headings[index] })),
+  ),
+  { path: "/404.html", tag: "en", heading: "This page does not exist." },
 ];
 
-for (const { path, heading } of pages) {
+for (const { path, tag, heading } of pages) {
   test(`${path} is accessible and fits the screen`, async ({ page }) => {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading);
+    await expect(page.locator("html")).toHaveAttribute("lang", tag);
     const { violations } = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
       .analyze();
@@ -53,10 +88,27 @@ test("the keyboard can skip the menu", async ({ page }) => {
   await expect(page.locator("#content")).toBeFocused();
 });
 
-test("the sharing image exists", async ({ page, request }) => {
-  await page.goto("/");
-  const address = await page.locator("meta[property='og:image']").getAttribute("content");
-  expect((await request.get(new URL(address!).pathname)).status()).toBe(200);
+test("every language has its own sharing image", async ({ page, request }) => {
+  const images = new Set<string>();
+  for (const { prefix } of translated) {
+    await page.goto(`${prefix}/`);
+    const address = await page.locator("meta[property='og:image']").getAttribute("content");
+    images.add(new URL(address!).pathname);
+  }
+  expect(images.size).toBe(translated.length);
+  for (const image of images) expect((await request.get(image)).status(), image).toBe(200);
+});
+
+test("changing the language keeps the same page", async ({ page }) => {
+  await page.goto("/work/seniorease/");
+  await page.getByRole("link", { name: "PT, Português" }).click();
+  await expect(page).toHaveURL("/pt/work/seniorease/");
+  await page.getByRole("link", { name: "Sobre", exact: true }).click();
+  await expect(page).toHaveURL("/pt/about/");
+  await page.getByRole("link", { name: "NL, Nederlands" }).click();
+  await expect(page).toHaveURL("/nl/about/");
+  await page.getByRole("link", { name: "EN, English" }).click();
+  await expect(page).toHaveURL("/about/");
 });
 
 test("search engines can find every page", async ({ request }) => {
