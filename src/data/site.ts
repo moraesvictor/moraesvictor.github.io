@@ -27,7 +27,7 @@ export const about = {
   intro: [
     "I'm a front end engineer based in São Paulo, Brazil. I got into tech in 2020, through a coding course, freelance work and many late nights of study.",
     "Since then I have built software for legal teams, students, warehouses and, today, other developers. What I like most is the same in all of them: understanding what makes someone's day harder and building something that helps.",
-    "Away from the computer, I'm a goalkeeper, I play bass, I draw and I practise taekwondo and karate.",
+    "Before tech, I played football in the USA, and I still play today, as a goalkeeper. I also play bass, draw and practise taekwondo and karate.",
   ],
   career: [
     {
