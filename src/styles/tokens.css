@@ -1,0 +1,28 @@
+:root {
+  --color-brand: #1b3f94;
+  --color-brand-dark: #142f70;
+  --color-page: #ffffff;
+  --color-soft: #e8effb;
+  --color-text: #101b38;
+  --color-muted: #48557a;
+  --color-accent: #ff6b1a;
+  --color-accent-hover: #ff8540;
+  --color-line: #d3dcee;
+
+  --font-body: "Inter Variable", system-ui, sans-serif;
+  --text-small: 0.9375rem;
+  --text-body: 1.0625rem;
+  --text-lead: clamp(1.0625rem, 0.95rem + 0.5vw, 1.3125rem);
+  --text-h3: 1.25rem;
+  --text-h2: clamp(1.5625rem, 1.4rem + 0.7vw, 1.875rem);
+  --text-h1: clamp(2rem, 1.55rem + 1.9vw, 2.75rem);
+  --text-hero: clamp(2.125rem, 1.1rem + 4.4vw, 4.25rem);
+  --text-figure: clamp(1.875rem, 1.5rem + 1.6vw, 2.5rem);
+
+  --page-width: 72rem;
+  --page-margin: clamp(1.25rem, 5vw, 4rem);
+  --section-space: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
+  --column-gap: clamp(1.5rem, 3vw, 2.5rem);
+  --radius: 0.375rem;
+  --tap-target: 2.75rem;
+}

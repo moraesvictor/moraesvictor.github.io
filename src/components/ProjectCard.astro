@@ -1,0 +1,65 @@
+---
+import { Image } from "astro:assets";
+import type { Project } from "../data/projects";
+
+interface Props {
+  project: Project;
+  featured?: boolean;
+}
+
+const { project, featured = false } = Astro.props;
+---
+
+<article class:list={["card", { featured }]}>
+  <Image
+    src={project.image}
+    alt={project.imageAlt}
+    widths={[400, 720, 1080, 1440]}
+    sizes={featured ? "(min-width: 60rem) 700px, 92vw" : "(min-width: 60rem) 556px, 92vw"}
+    loading={featured ? "eager" : "lazy"}
+  />
+  <div class="stack">
+    <h3>{project.name}</h3>
+    <p>{project.summary}</p>
+    <a class="story tap" href={`/work/${project.slug}/`} aria-label={`Read the story of ${project.name}`}>Read the story</a>
+  </div>
+</article>
+
+<style>
+  .card {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+  }
+
+  .card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    object-fit: cover;
+    object-position: left top;
+    border-radius: var(--radius);
+  }
+
+  .story {
+    justify-self: start;
+    font-weight: 700;
+  }
+
+  @media (min-width: 60rem) {
+    .featured {
+      grid-column: 1 / -1;
+      grid-template-columns: 1.7fr 1fr;
+      align-items: center;
+      gap: var(--column-gap);
+    }
+
+    .featured .stack {
+      align-content: center;
+    }
+
+    .featured img {
+      aspect-ratio: 16 / 10;
+    }
+  }
+</style>

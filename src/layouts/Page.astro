@@ -1,0 +1,130 @@
+---
+import "../styles/global.css";
+import { site } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  section?: "work" | "about";
+}
+
+const { title, description = site.description, section } = Astro.props;
+const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | Frontend engineer`;
+const url = new URL(Astro.url.pathname, Astro.site);
+const shareImage = new URL("/share.png", Astro.site);
+const links = [
+  { href: "/#work", label: "Work", current: section === "work" },
+  { href: "/about/", label: "About", current: section === "about" },
+  { href: "/#contact", label: "Contact", current: false },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#1b3f94" />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:alt" content={site.headline} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <header>
+      <div class="wrap bar">
+        <a class="name tap" href="/">{site.name}</a>
+        <nav aria-label="Main">
+          <ul>
+            {
+              links.map(({ href, label, current }) => (
+                <li>
+                  <a class="tap" href={href} aria-current={current ? "true" : undefined}>
+                    {label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="content" tabindex="-1">
+      <slot />
+    </main>
+    <footer>
+      <ul class="wrap">
+        <li><a class="tap" href={`mailto:${site.email}`}>Email</a></li>
+        <li><a class="tap" href={site.linkedin}>LinkedIn</a></li>
+        <li><a class="tap" href={site.github}>GitHub</a></li>
+      </ul>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .skip {
+    position: absolute;
+    inset: 0.5rem auto auto 0.5rem;
+    z-index: 1;
+    padding: 0.75rem 1rem;
+    background: var(--color-page);
+    transform: translateY(-200%);
+  }
+
+  .skip:focus {
+    transform: none;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 1.5rem;
+    padding-block: 0.625rem;
+  }
+
+  header ul,
+  footer ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(1rem, 3vw, 1.75rem);
+  }
+
+  header a {
+    color: var(--color-text);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  header a:hover,
+  header a[aria-current] {
+    color: var(--color-brand);
+    text-decoration: underline;
+    text-decoration-thickness: 0.125em;
+  }
+
+  header .name {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+
+  footer {
+    border-top: 1px solid var(--color-line);
+    padding-block: 1rem;
+  }
+</style>

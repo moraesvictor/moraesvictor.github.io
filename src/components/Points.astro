@@ -1,0 +1,19 @@
+---
+interface Props {
+  items: { title: string; text: string }[];
+  level?: "h2" | "h3";
+}
+
+const { items, level: Heading = "h3" } = Astro.props;
+---
+
+<div class="columns">
+  {
+    items.map(({ title, text }) => (
+      <div class="stack">
+        <Heading>{title}</Heading>
+        <p>{text}</p>
+      </div>
+    ))
+  }
+</div>
