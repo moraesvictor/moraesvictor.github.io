@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import ExternalLink from "../components/ExternalLink.astro";
 import LanguageMenu from "../components/LanguageMenu.astro";
 import { languages, type Language } from "../copy";
 import { site } from "../data/site";
@@ -87,8 +88,8 @@ const links = [
         <footer>
           <ul class="wrap">
             <li><a class="tap" href={`mailto:${site.email}`}>{ui.email}</a></li>
-            <li><a class="tap" href={site.linkedin}>LinkedIn</a></li>
-            <li><a class="tap" href={site.github}>GitHub</a></li>
+            <li><ExternalLink class="tap" href={site.linkedin} {ui}>LinkedIn</ExternalLink></li>
+            <li><ExternalLink class="tap" href={site.github} {ui}>GitHub</ExternalLink></li>
           </ul>
         </footer>
       )

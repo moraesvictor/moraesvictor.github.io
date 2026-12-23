@@ -32,6 +32,7 @@ export const en = {
     contactTitle: "Let's talk",
     contactText: "Have a project or a role in mind? Write to me.",
     contactButton: "Send me an email",
+    newTab: "opens in a new tab",
   },
   values: [
     { title: "Accessibility", text: "Keyboard, contrast and text size are part of the first version." },

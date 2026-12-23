@@ -91,7 +91,21 @@ test("leads from the home page through every project", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Send me an email" })).toBeInViewport();
   await expect(page.getByRole("link", { name: "Send me an email" })).toHaveAttribute("href", /^mailto:/);
   await expect(page.getByRole("link", { name: "LinkedIn" })).toHaveAttribute("href", /linkedin\.com\/in\/moraesvictor/);
-  await expect(page.getByRole("link", { name: "GitHub", exact: true })).toHaveAttribute("href", "https://github.com/moraesvictor");
+  await expect(page.getByRole("link", { name: "GitHub (opens in a new tab)" })).toHaveAttribute("href", "https://github.com/moraesvictor");
+});
+
+test("only links to other sites open in a new tab", async ({ page }) => {
+  for (const { path } of pages) {
+    await page.goto(path);
+    const links = await page.locator("a").evaluateAll((all) =>
+      (all as HTMLAnchorElement[]).map((link) => ({
+        href: link.href,
+        leaves: link.protocol.startsWith("http") && link.origin !== location.origin,
+        newTab: link.target === "_blank",
+      })),
+    );
+    for (const { href, leaves, newTab } of links) expect(newTab, `${path} ${href}`).toBe(leaves);
+  }
 });
 
 test("the keyboard can skip the menu", async ({ page }) => {

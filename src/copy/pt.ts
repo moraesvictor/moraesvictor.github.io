@@ -1,11 +1,11 @@
 import type { Copy } from "./en";
 
 export const pt: Copy = {
-  jobTitle: "Engenheiro de front-end",
+  jobTitle: "Engenheiro front-end",
   headline: "Eu construo software pensando em quem vai usar.",
-  role: "Engenheiro de front-end na RD Station, onde deixo o dia a dia de outros desenvolvedores mais simples. Antes, trabalhei na plataforma que equipes de galpão usam para separar e embalar pedidos.",
+  role: "Engenheiro front-end na RD Station, onde facilito o dia a dia de outros devs. Antes, trabalhei em uma plataforma de warehouse, na área de picking e packing de pedidos.",
   description:
-    "Victor Moraes, engenheiro de front-end, trabalha com React, TypeScript e experiência de desenvolvimento. Histórias de projetos com mapas de dados abertos e software para famílias.",
+    "Victor Moraes, engenheiro front-end. Trabalha com React, TypeScript e developer experience. Conheça os projetos: mapas com dados abertos e um app para famílias.",
   ui: {
     skip: "Pular para o conteúdo",
     mainMenu: "Principal",
@@ -22,7 +22,7 @@ export const pt: Copy = {
     career: "Onde já trabalhei",
     howIWork: "Como eu trabalho",
     facts: "Um pouco mais sobre mim",
-    breadcrumb: "Você está em",
+    breadcrumb: "Navegação",
     builtWith: "Feito com:",
     openSite: "Abrir o site",
     seeCode: "Ver o código",
@@ -34,39 +34,40 @@ export const pt: Copy = {
     contactTitle: "Vamos conversar",
     contactText: "Tem um projeto ou uma vaga em mente? Me escreva.",
     contactButton: "Enviar um e-mail",
+    newTab: "abre em outra guia",
   },
   values: [
-    { title: "Acessibilidade", text: "Teclado, contraste e tamanho do texto fazem parte da primeira versão." },
-    { title: "Velocidade", text: "As páginas precisam abrir bem no celular, então eu meço." },
-    { title: "Experiência de quem desenvolve", text: "Testes, documentação e ferramentas que facilitam a próxima mudança." },
+    { title: "Acessibilidade", text: "Teclado, contraste e tamanho do texto entram já na primeira versão." },
+    { title: "Velocidade", text: "A página tem que abrir rápido no celular, e eu meço isso." },
+    { title: "Developer experience", text: "Testes, documentação e ferramentas que facilitam a vida do próximo dev." },
   ],
   about: {
     title: "Oi, eu sou o Victor.",
     description:
       "Victor Moraes é engenheiro de software na RD Station. Onde já trabalhou, como trabalha e o que faz longe do computador.",
     intro: [
-      "Sou engenheiro de front-end e moro em São Paulo. Entrei na área de tecnologia em 2020, com um curso de programação, trabalhos como freelancer e muitas noites de estudo.",
-      "De lá para cá, criei software para equipes jurídicas, estudantes, galpões e, hoje, para outros desenvolvedores. O que mais gosto é igual em todos: entender o que atrapalha o dia de alguém e construir algo que ajude.",
-      "Antes da tecnologia, joguei futebol nos Estados Unidos, e ainda jogo hoje, como goleiro. Também toco baixo, desenho e pratico taekwondo e karatê.",
+      "Sou engenheiro front-end e moro em São Paulo. Entrei na área de tecnologia em 2020, com um curso de programação, alguns freelas e muitas noites de estudo.",
+      "De lá para cá, trabalhei com produtos para times jurídicos, educação, logística e, hoje, para outros devs. O que eu mais gosto não mudou: entender o que atrapalha o dia de alguém e criar algo que ajude de verdade.",
+      "Antes de entrar na área, joguei futebol nos Estados Unidos, e jogo até hoje, como goleiro. Também toco baixo, desenho e pratico taekwondo e karatê.",
     ],
     career: [
       {
-        title: "Hoje: ferramentas para desenvolvedores",
-        text: "Na RD Station, quem usa o que eu faço são outros desenvolvedores. Trabalho no portal interno, em ferramentas e na documentação que simplificam o dia deles.",
+        title: "Hoje: ferramentas para devs",
+        text: "Na RD Station, meus usuários são outros devs. Cuido do portal interno, de ferramentas e da documentação que facilitam o trabalho deles.",
       },
       {
-        title: "Antes: software para galpões",
-        text: "Na Daki, passei pouco mais de dois anos na plataforma usada para receber, separar e embalar pedidos. Eu testava no local, em centros de distribuição e lojas.",
+        title: "Antes: logística e warehouse",
+        text: "Na Daki, trabalhei por pouco mais de dois anos na plataforma de warehouse, com receiving, picking e packing de pedidos. Eu ia testar direto nos centros de distribuição e nas lojas.",
       },
       {
         title: "No começo: um pouco de tudo",
-        text: "Também trabalhei com software jurídico, plataformas de educação e projetos para clientes, da primeira conversa ao front-end, back-end e publicação.",
+        text: "Também passei por software jurídico, plataformas de educação e consultoria, da conversa com o cliente ao front, back e deploy.",
       },
     ],
     howIWork: [
-      { title: "Penso antes", text: "Analiso o problema antes de começar a construir." },
-      { title: "Fico perto de quem usa", text: "Procuro o jeito mais simples de a pessoa conseguir o que precisa." },
-      { title: "Explico com clareza", text: "Digo o que estava errado, o que mudei e por quê." },
+      { title: "Penso antes", text: "Analiso o problema antes de sair programando." },
+      { title: "Perto de quem usa", text: "Busco o jeito mais simples de resolver o que a pessoa precisa." },
+      { title: "Explico com clareza", text: "Conto qual era o problema, o que eu mudei e por quê." },
     ],
     facts: [
       { title: "Idiomas", text: "Português, italiano e inglês." },
@@ -84,11 +85,11 @@ export const pt: Copy = {
       question: "Quantas bicicletas são furtadas no meu bairro?",
       intro: "Um mapa dos furtos de bicicletas e ciclomotores registrados em Amsterdã, em inglês e holandês.",
       problem: [
-        "A polícia publica os números de furto de cada bairro, mas em uma tabela enorme, com códigos no lugar dos nomes. Ela não responde a uma pergunta simples: e onde eu moro?",
+        "A polícia publica os furtos de cada bairro, mas em uma tabela enorme, com códigos no lugar dos nomes. Fica difícil responder a uma pergunta simples: e no meu bairro?",
       ],
       decisions: [
         {
-          title: "Arquivos prontos, sem servidor de dados",
+          title: "Arquivos estáticos em vez de API",
           text: "Os dados mudam uma vez por mês, e o servidor gratuito já levou 13,5 s para acordar.",
         },
         {
@@ -115,11 +116,11 @@ export const pt: Copy = {
       imageAlt:
         "Mapa de São Paulo coberto por hexágonos coloridos pelo número de registros, ao lado de filtros de veículo, tipo de crime e período do dia.",
       question: "Onde e quando os veículos são levados em São Paulo?",
-      intro: "Um mapa dos registros de roubo e furto de carros e motos na cidade, em português.",
+      intro: "Um mapa dos registros de roubo e furto de carros e motos na cidade.",
       siteNote:
         "O servidor de dados dorme quando ninguém visita. No primeiro acesso, o site mostra uma cópia salva do mapa por cerca de um minuto.",
       problem: [
-        "Sou apaixonado por moto desde criança, e o medo de roubo sempre me impede de comprar uma. Fui atrás dos números e fiz o mapa que eu queria ter encontrado.",
+        "Sou apaixonado por moto desde criança, mas toda vez que penso em comprar uma, bate o medo de me roubarem. Fui atrás dos números e fiz o mapa que eu queria ter encontrado.",
         "O estado publica todos os registros em planilhas enormes. O mesmo caso pode aparecer mais de uma vez, e os arquivos trazem detalhes como placa e número da rua.",
       ],
       decisions: [
@@ -151,23 +152,23 @@ export const pt: Copy = {
       imageAlt:
         "Dois celulares. Um mostra ao idoso o remédio para tomar agora, com um botão grande. O outro mostra à família uma dose que ninguém confirmou.",
       question: "Ela tomou o remédio hoje?",
-      intro: "Um aplicativo web que liga o celular do idoso à família que cuida dele, em português.",
-      siteNote: "Ele usa hospedagem gratuita, então o primeiro acesso pode levar cerca de um minuto.",
+      intro: "Um app web que conecta o celular do idoso à família que cuida dele.",
+      siteNote: "O site usa hospedagem gratuita, então o primeiro acesso pode levar cerca de um minuto.",
       problem: [
-        "Muitos aplicativos de lembrete esperam que o idoso crie uma conta e configure tudo. Em muitas famílias, outra pessoa já organiza os remédios, e ela não tem como saber se a dose foi tomada.",
+        "Muitos apps de lembrete esperam que o idoso crie a conta e configure tudo sozinho. Só que, em muitas famílias, outra pessoa já cuida dos remédios, e ela não tem como saber se a dose foi tomada.",
       ],
       decisions: [
         {
           title: "A família configura",
-          text: "Um parente digita um código de uso único no celular do idoso. Para ele, nada de e-mail, senha ou configuração.",
+          text: "Alguém da família digita um código de uso único no celular do idoso. Ele não precisa de e-mail, senha nem configuração.",
         },
         {
           title: "Uma dose, um botão",
-          text: "Cada dose tem o próprio botão com o horário, para ser difícil confirmar a errada. Toda confirmação pode ser desfeita.",
+          text: "Cada dose tem seu botão, com o horário, para não confirmar a errada por engano. E toda confirmação pode ser desfeita.",
         },
         {
           title: "\"Não confirmado\", nunca \"não tomou\"",
-          text: "O aplicativo não tem como saber o que aconteceu longe da tela, então não finge que sabe.",
+          text: "O app não tem como saber o que aconteceu fora da tela, então não finge que sabe.",
         },
       ],
       results: [
@@ -175,8 +176,8 @@ export const pt: Copy = {
         { figure: "0", text: "contas ou senhas para o idoso lembrar." },
       ],
       limits: [
-        "Ainda não há alarme: a família só vê uma dose esquecida quando abre o aplicativo.",
-        "Começou como projeto da minha pós-graduação e ainda precisa ser testado com famílias reais. Não é um dispositivo médico.",
+        "Ainda não há alarme: a família só vê uma dose esquecida quando abre o app.",
+        "Nasceu como projeto da minha pós e ainda precisa ser testado com famílias de verdade. Não é um dispositivo médico.",
       ],
     },
   },

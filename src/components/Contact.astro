@@ -2,6 +2,7 @@
 import type { Language } from "../copy";
 import { site } from "../data/site";
 import BrandIcon from "./BrandIcon.astro";
+import ExternalLink from "./ExternalLink.astro";
 
 interface Props {
   ui: Language["copy"]["ui"];
@@ -16,14 +17,14 @@ const { ui } = Astro.props;
     <p>{ui.contactText}</p>
     <ul class="actions">
       <li><a class="button outline" href={`mailto:${site.email}`}><BrandIcon brand="gmail" />{ui.contactButton}</a></li>
-      <li><a class="button outline" href={site.linkedin}><BrandIcon brand="linkedin" />LinkedIn</a></li>
-      <li><a class="button outline" href={site.github}><BrandIcon brand="github" />GitHub</a></li>
+      <li><ExternalLink class="button outline" href={site.linkedin} {ui}><BrandIcon brand="linkedin" />LinkedIn</ExternalLink></li>
+      <li><ExternalLink class="button outline" href={site.github} {ui}><BrandIcon brand="github" />GitHub</ExternalLink></li>
     </ul>
   </div>
 </section>
 
 <style>
-  .button {
+  .actions :global(.button) {
     gap: 0.75rem;
   }
 
@@ -32,7 +33,7 @@ const { ui } = Astro.props;
       display: grid;
     }
 
-    .button {
+    .actions :global(.button) {
       width: 100%;
     }
   }

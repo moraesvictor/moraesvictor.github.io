@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import ExternalLink from "../../../components/ExternalLink.astro";
 import Points from "../../../components/Points.astro";
 import { languagePaths, type Language } from "../../../copy";
 import { projects } from "../../../data/projects";
@@ -36,8 +37,8 @@ const builtWith = new Intl.ListFormat(language.tag).format(project.builtWith);
       <p class="lead">{text.intro}</p>
       <p><strong>{ui.builtWith}</strong> {builtWith}</p>
       <div class="actions">
-        <a class="button" href={project.site}>{ui.openSite}</a>
-        <a class="button outline" href={project.code}>{ui.seeCode}</a>
+        <ExternalLink class="button" href={project.site} {ui}>{ui.openSite}</ExternalLink>
+        <ExternalLink class="button outline" href={project.code} {ui}>{ui.seeCode}</ExternalLink>
       </div>
       {text.siteNote && <p class="muted note">{text.siteNote}</p>}
     </div>
