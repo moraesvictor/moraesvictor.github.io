@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { getImage, Image } from "astro:assets";
 import ExternalLink from "../../../components/ExternalLink.astro";
 import Points from "../../../components/Points.astro";
 import { languagePaths, type Language } from "../../../copy";
@@ -22,9 +22,17 @@ const project = projects[index];
 const next = projects[(index + 1) % projects.length];
 const text = texts[project.slug];
 const builtWith = new Intl.ListFormat(language.tag).format(project.builtWith);
+const { src } = await getImage({
+  src: project.image,
+  width: 1200,
+  height: 630,
+  fit: "cover",
+  position: "top",
+  format: "png",
+});
 ---
 
-<Page {language} title={text.name} description={text.summary} section="work">
+<Page {language} title={text.name} description={text.summary} section="work" share={{ src, alt: text.imageAlt }}>
   <section class="section">
     <div class="wrap">
       <nav aria-label={ui.breadcrumb} class="muted">
