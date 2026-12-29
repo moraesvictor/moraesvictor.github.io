@@ -3,6 +3,7 @@ export const site = {
   email: "moraesvictorgk@gmail.com",
   linkedin: "https://www.linkedin.com/in/moraesvictor/",
   github: "https://github.com/moraesvictor",
+  analyticsToken: "8b7c9341250e474d8d3ece420a957d88",
 };
 
 export const otherProjects = [
