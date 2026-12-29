@@ -6,11 +6,11 @@ The personal site of Victor Moraes: a home page, three case studies and an about
 
 ## Technical decisions
 
-- **Astro, with no client-side JavaScript.** Every page is plain HTML and CSS, so there is little to download and nothing to wait for.
+- **Astro, with no JavaScript needed to use the site.** Every page is plain HTML and CSS, so there is little to download and nothing to wait for. The only script is the visit counter.
 - **Design tokens in one file.** Colours, type sizes, spacing and widths are in `src/styles/tokens.css`. Changing the look of the site starts there.
 - **Four languages, one layout.** English is the default, with Brazilian Portuguese in `/pt/`, Italian in `/it/` and Dutch in `/nl/`. The language menu uses the HTML popover, so it needs no script. The words are in `src/copy`, and TypeScript fails the check if a translation is missing a text. The Dutch text has not been reviewed by a native speaker yet.
 - **Accessibility checked on every page.** Playwright runs axe at desktop size and at 320 px, and also checks links, keyboard use and sideways scrolling. The site is only published if this passes.
-- **Self-hosted font and a strict content policy.** Pages load nothing from other domains, and the policy blocks scripts.
+- **Self-hosted font and a strict content policy.** The policy blocks every script except Cloudflare Web Analytics, which counts visits without cookies.
 
 A local Lighthouse mobile test of the home page and one case study, in December 2026, scored 100 in performance, accessibility, best practices and SEO.
 

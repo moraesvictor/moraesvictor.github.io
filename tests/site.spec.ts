@@ -55,6 +55,10 @@ const pages = [
   { path: "/404.html", tag: "en", heading: "This page does not exist." },
 ];
 
+test.beforeEach(async ({ context }) => {
+  await context.route(/cloudflareinsights\.com/, (route) => route.abort());
+});
+
 for (const { path, tag, heading } of pages) {
   test(`${path} is accessible and fits the screen`, async ({ page }) => {
     await page.goto(path);
@@ -180,5 +184,23 @@ test("search engines can find every page", async ({ request }) => {
   expect(robots).toContain("/sitemap.xml");
   for (const { path } of pages.filter(({ path }) => path !== "/404.html")) {
     expect(sitemap).toContain(`${path}</loc>`);
+  }
+});
+
+test("every page counts the visit and the content policy allows it", async ({ page }) => {
+  const beacon = "https://static.cloudflareinsights.com/beacon.min.js";
+  await page.route(beacon, (route) =>
+    route.fulfill({
+      contentType: "text/javascript",
+      headers: { "access-control-allow-origin": "*" },
+      body: 'fetch("https://cloudflareinsights.com/cdn-cgi/rum", { method: "POST" }).catch(() => {});',
+    }),
+  );
+  for (const { path } of pages) {
+    const report = page.waitForRequest("https://cloudflareinsights.com/cdn-cgi/rum");
+    await page.goto(path);
+    await report;
+    const settings = await page.locator(`script[src="${beacon}"]`).getAttribute("data-cf-beacon");
+    expect(JSON.parse(settings!).token, path).toMatch(/^[0-9a-f]{32}$/);
   }
 });
